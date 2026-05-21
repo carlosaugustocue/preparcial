@@ -1,0 +1,22 @@
+[project]
+name = "preparcial"
+version = "0.1.0"
+description = "Modulo de registro de notas academicas - Universidad Regional del Sur"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-bdd>=8.1.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*"]
