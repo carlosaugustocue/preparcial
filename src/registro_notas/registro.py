@@ -1,3 +1,7 @@
+NOTA_MINIMA = 0.0
+NOTA_MAXIMA = 5.0
+
+
 class NotaFueraDeRangoError(Exception):
     pass
 
@@ -8,9 +12,14 @@ class Estudiante:
         self._notas = {}
 
     def registrar_nota(self, materia, nota, semestre):
-        if nota < 0.0 or nota > 5.0:
-            raise NotaFueraDeRangoError(f"La nota {nota} esta fuera del rango permitido (0.0 - 5.0)")
+        self._validar_nota(nota)
         self._notas[(materia, semestre)] = nota
 
     def tiene_nota(self, materia, semestre):
         return (materia, semestre) in self._notas
+
+    def _validar_nota(self, nota):
+        if nota < NOTA_MINIMA or nota > NOTA_MAXIMA:
+            raise NotaFueraDeRangoError(
+                f"La nota {nota} esta fuera del rango permitido ({NOTA_MINIMA} - {NOTA_MAXIMA})"
+            )
